@@ -1,0 +1,577 @@
+{
+  "fecha": "2026-12-11T05:17:46.301Z",
+  "base": "http://localhost:4000/api",
+  "admin": "admin@constructora.com",
+  "resultados": [
+    {
+      "n": 1,
+      "modulo": "General",
+      "descripcion": "Ruta inexistente",
+      "peticion": "GET /api/no-existe",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "Correcto",
+      "mensaje": "Ruta no encontrada"
+    },
+    {
+      "n": 2,
+      "modulo": "General",
+      "descripcion": "JSON mal formado",
+      "peticion": "POST /api/login (body inválido)",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "El cuerpo de la petición no es un JSON válido"
+    },
+    {
+      "n": 3,
+      "modulo": "Auth",
+      "descripcion": "Registro con datos vacíos",
+      "peticion": "POST /api/register {}",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "Nombre requerido | Email es requerido | Contraseña requerida"
+    },
+    {
+      "n": 4,
+      "modulo": "Auth",
+      "descripcion": "Registro con contraseña débil",
+      "peticion": "POST /api/register password \"12345\"",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "La contraseña debe tener al menos 8 caracteres | La contraseña debe incluir al menos una letra mayúscula | La contraseña debe incluir al menos una letra minúscula | La contraseña debe incluir al menos un carácter especial"
+    },
+    {
+      "n": 5,
+      "modulo": "Auth",
+      "descripcion": "Registro correcto (rol user)",
+      "peticion": "POST /api/register",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 6,
+      "modulo": "Auth",
+      "descripcion": "Registro con email repetido",
+      "peticion": "POST /api/register (mismo email)",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "El email ya está registrado"
+    },
+    {
+      "n": 7,
+      "modulo": "Auth",
+      "descripcion": "Login sin datos",
+      "peticion": "POST /api/login {}",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "Email es requerido | Contraseña requerida"
+    },
+    {
+      "n": 8,
+      "modulo": "Auth",
+      "descripcion": "Login con contraseña incorrecta",
+      "peticion": "POST /api/login",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "Correcto",
+      "mensaje": "Email o contraseña incorrectos"
+    },
+    {
+      "n": 9,
+      "modulo": "Auth",
+      "descripcion": "Login con correo no registrado",
+      "peticion": "POST /api/login",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "Correcto",
+      "mensaje": "Email o contraseña incorrectos"
+    },
+    {
+      "n": 10,
+      "modulo": "Auth",
+      "descripcion": "Login correcto del administrador",
+      "peticion": "POST /api/login",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 11,
+      "modulo": "Auth",
+      "descripcion": "Login correcto del usuario regular",
+      "peticion": "POST /api/login",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 12,
+      "modulo": "Auth",
+      "descripcion": "Verificar sesión sin cookie",
+      "peticion": "GET /api/verify",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "Correcto",
+      "mensaje": "No autorizado"
+    },
+    {
+      "n": 13,
+      "modulo": "Auth",
+      "descripcion": "Verificar sesión con cookie",
+      "peticion": "GET /api/verify",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 14,
+      "modulo": "Auth",
+      "descripcion": "Perfil sin token",
+      "peticion": "GET /api/profile",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "Correcto",
+      "mensaje": "No token, autorización denegada"
+    },
+    {
+      "n": 15,
+      "modulo": "Auth",
+      "descripcion": "Perfil con token alterado",
+      "peticion": "GET /api/profile (token falso)",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "Correcto",
+      "mensaje": "Token inválido"
+    },
+    {
+      "n": 16,
+      "modulo": "Auth",
+      "descripcion": "Perfil con sesión iniciada",
+      "peticion": "GET /api/profile",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 17,
+      "modulo": "Seguridad",
+      "descripcion": "Inyección NoSQL en login ($ne)",
+      "peticion": "POST /api/login {email:{$ne:null}}",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "Formato de email inválido | Contraseña requerida"
+    },
+    {
+      "n": 18,
+      "modulo": "Seguridad",
+      "descripcion": "Inyección NoSQL en filtros (query)",
+      "peticion": "GET /api/propiedades?precioMin[$gt]=0",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 19,
+      "modulo": "Seguridad",
+      "descripcion": "Usuario regular intenta crear propiedad",
+      "peticion": "POST /api/propiedades (rol user)",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "Correcto",
+      "mensaje": "Acceso permitido solo para administradores"
+    },
+    {
+      "n": 20,
+      "modulo": "Seguridad",
+      "descripcion": "Usuario regular intenta ver mensajes",
+      "peticion": "GET /api/mensajes (rol user)",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "Correcto",
+      "mensaje": "Acceso permitido solo para administradores"
+    },
+    {
+      "n": 21,
+      "modulo": "Seguridad",
+      "descripcion": "Crear propiedad sin sesión",
+      "peticion": "POST /api/propiedades",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "Correcto",
+      "mensaje": "No token, autorización denegada"
+    },
+    {
+      "n": 22,
+      "modulo": "Propiedades",
+      "descripcion": "Crear propiedad vacía",
+      "peticion": "POST /api/propiedades {}",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "Título de la propiedad requerido | Precio de la propiedad requerido | El tipo debe ser casa, departamento o terreno | Dirección requerida | Ubicación requerida (lat y lng) | Número de recámaras requerido | Número de baños requerido"
+    },
+    {
+      "n": 23,
+      "modulo": "Propiedades",
+      "descripcion": "Crear propiedad con valores fuera de rango",
+      "peticion": "POST /api/propiedades (precio -5, lat 120)",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "El precio debe ser mayor a 0 | El tipo debe ser casa, departamento o terreno | La latitud debe estar entre -90 y 90"
+    },
+    {
+      "n": 24,
+      "modulo": "Propiedades",
+      "descripcion": "Crear propiedad correcta",
+      "peticion": "POST /api/propiedades",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 25,
+      "modulo": "Propiedades",
+      "descripcion": "Catálogo público",
+      "peticion": "GET /api/propiedades",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 26,
+      "modulo": "Propiedades",
+      "descripcion": "Catálogo con filtros",
+      "peticion": "GET /api/propiedades?tipo=casa&precioMin=1000000&ubicacion=zacatecas",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 27,
+      "modulo": "Propiedades",
+      "descripcion": "Catálogo con filtros inválidos",
+      "peticion": "GET /api/propiedades?tipo=castillo&limite=100",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "El tipo debe ser casa, departamento o terreno | limite no debe ser mayor a 50"
+    },
+    {
+      "n": 28,
+      "modulo": "Propiedades",
+      "descripcion": "Detalle de propiedad",
+      "peticion": "GET /api/propiedades/:id",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 29,
+      "modulo": "Propiedades",
+      "descripcion": "Detalle con id inválido",
+      "peticion": "GET /api/propiedades/123",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "El id proporcionado no es válido"
+    },
+    {
+      "n": 30,
+      "modulo": "Propiedades",
+      "descripcion": "Detalle de propiedad inexistente",
+      "peticion": "GET /api/propiedades/:id",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "Correcto",
+      "mensaje": "Propiedad no encontrada"
+    },
+    {
+      "n": 31,
+      "modulo": "Propiedades",
+      "descripcion": "Actualizar sin campos",
+      "peticion": "PUT /api/propiedades/:id {}",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "Debe enviar al menos un campo para actualizar"
+    },
+    {
+      "n": 32,
+      "modulo": "Propiedades",
+      "descripcion": "Actualizar propiedad",
+      "peticion": "PUT /api/propiedades/:id",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 33,
+      "modulo": "Imágenes",
+      "descripcion": "Subir imagen mayor a 5 MB",
+      "peticion": "POST /api/propiedades/:id/imagenes (6 MB)",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "Tamaño máximo del archivo excedido (5MB)"
+    },
+    {
+      "n": 34,
+      "modulo": "Imágenes",
+      "descripcion": "Subir PDF como imagen",
+      "peticion": "POST /api/propiedades/:id/imagenes (PDF)",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "Tipo de archivo no permitido. Solo se permiten imágenes (JPG, PNG, WEBP)"
+    },
+    {
+      "n": 35,
+      "modulo": "Imágenes",
+      "descripcion": "Subir HTML disfrazado de PNG",
+      "peticion": "POST /api/propiedades/:id/imagenes (falso.png)",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "Tipo de archivo no permitido. Solo se permiten imágenes (JPG, PNG, WEBP)"
+    },
+    {
+      "n": 36,
+      "modulo": "Imágenes",
+      "descripcion": "Subir sin archivo",
+      "peticion": "POST /api/propiedades/:id/imagenes (vacío)",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "Error no se encontró la imagen"
+    },
+    {
+      "n": 37,
+      "modulo": "Imágenes",
+      "descripcion": "Subir imagen válida a Cloudinary",
+      "peticion": "POST /api/propiedades/:id/imagenes",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 38,
+      "modulo": "Imágenes",
+      "descripcion": "Galería pública",
+      "peticion": "GET /api/propiedades/:id/imagenes",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 39,
+      "modulo": "Imágenes",
+      "descripcion": "Cambiar orden de imagen",
+      "peticion": "PUT /api/imagenes/:id",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 40,
+      "modulo": "Mensajes",
+      "descripcion": "Mensaje con datos inválidos",
+      "peticion": "POST /api/mensajes",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "El nombre debe tener al menos 2 caracteres | Formato de email inválido | El mensaje debe tener al menos 10 caracteres"
+    },
+    {
+      "n": 41,
+      "modulo": "Mensajes",
+      "descripcion": "Mensaje correcto (visitante)",
+      "peticion": "POST /api/mensajes",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "Correcto",
+      "mensaje": "Mensaje enviado correctamente. Nos pondremos en contacto contigo."
+    },
+    {
+      "n": 42,
+      "modulo": "Mensajes",
+      "descripcion": "Bandeja de mensajes (admin)",
+      "peticion": "GET /api/mensajes",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 43,
+      "modulo": "Mensajes",
+      "descripcion": "Marcar mensaje como leído",
+      "peticion": "PUT /api/mensajes/:id",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 44,
+      "modulo": "Mensajes",
+      "descripcion": "Eliminar mensaje",
+      "peticion": "DELETE /api/mensajes/:id",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": "Mensaje eliminado"
+    },
+    {
+      "n": 45,
+      "modulo": "Solicitudes",
+      "descripcion": "Solicitud sin sesión",
+      "peticion": "POST /api/solicitudes",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "Correcto",
+      "mensaje": "No token, autorización denegada"
+    },
+    {
+      "n": 46,
+      "modulo": "Solicitudes",
+      "descripcion": "Solicitud con datos inválidos",
+      "peticion": "POST /api/solicitudes (fecha pasada)",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "Debe seleccionar al menos una propiedad | La fecha de visita debe ser a partir de mañana y dentro de los próximos 60 días | El horario debe ser matutino o vespertino | Formato de teléfono inválido"
+    },
+    {
+      "n": 47,
+      "modulo": "Solicitudes",
+      "descripcion": "Solicitud correcta (usuario)",
+      "peticion": "POST /api/solicitudes",
+      "esperado": 201,
+      "obtenido": 201,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 48,
+      "modulo": "Solicitudes",
+      "descripcion": "Mis solicitudes (usuario)",
+      "peticion": "GET /api/solicitudes/mias",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 49,
+      "modulo": "Solicitudes",
+      "descripcion": "Usuario regular intenta ver todas",
+      "peticion": "GET /api/solicitudes (rol user)",
+      "esperado": 403,
+      "obtenido": 403,
+      "resultado": "Correcto",
+      "mensaje": "Acceso permitido solo para administradores"
+    },
+    {
+      "n": 50,
+      "modulo": "Solicitudes",
+      "descripcion": "Todas las solicitudes (admin)",
+      "peticion": "GET /api/solicitudes",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 51,
+      "modulo": "Solicitudes",
+      "descripcion": "Cambiar estatus a confirmada (admin)",
+      "peticion": "PUT /api/solicitudes/:id/estatus",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": ""
+    },
+    {
+      "n": 52,
+      "modulo": "Solicitudes",
+      "descripcion": "Cancelar solicitud ya confirmada",
+      "peticion": "PUT /api/solicitudes/:id/cancelar",
+      "esperado": 400,
+      "obtenido": 400,
+      "resultado": "Correcto",
+      "mensaje": "Solo se pueden cancelar solicitudes pendientes"
+    },
+    {
+      "n": 53,
+      "modulo": "Imágenes",
+      "descripcion": "Eliminar imagen (Cloudinary)",
+      "peticion": "DELETE /api/imagenes/:id",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": "Imagen eliminada"
+    },
+    {
+      "n": 54,
+      "modulo": "Propiedades",
+      "descripcion": "Eliminar propiedad",
+      "peticion": "DELETE /api/propiedades/:id",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": "Propiedad eliminada"
+    },
+    {
+      "n": 55,
+      "modulo": "Propiedades",
+      "descripcion": "Eliminar propiedad ya eliminada",
+      "peticion": "DELETE /api/propiedades/:id",
+      "esperado": 404,
+      "obtenido": 404,
+      "resultado": "Correcto",
+      "mensaje": "Propiedad no encontrada"
+    },
+    {
+      "n": 56,
+      "modulo": "Auth",
+      "descripcion": "Cerrar sesión",
+      "peticion": "POST /api/logout",
+      "esperado": 200,
+      "obtenido": 200,
+      "resultado": "Correcto",
+      "mensaje": "OK"
+    },
+    {
+      "n": 57,
+      "modulo": "Auth",
+      "descripcion": "Perfil después de cerrar sesión",
+      "peticion": "GET /api/profile",
+      "esperado": 401,
+      "obtenido": 401,
+      "resultado": "Correcto",
+      "mensaje": "No token, autorización denegada"
+    }
+  ]
+}
